@@ -30,7 +30,7 @@
     message.textContent='Opening…'
     let error='Couldn’t load the gift. Please try again.'
     try{
-      const box=await download('letter.bin?v=2')
+      const box=await download('letter.bin?v=3')
       const input=bytes(JSON.stringify([secret,name.value.trim(),pwd.value]))
       pwd.value=''
       const base=await crypto.subtle.importKey('raw',input,'PBKDF2',false,['deriveKey'])
@@ -44,7 +44,7 @@
       const src=URL.createObjectURL(new Blob([payload.code],{type:'text/javascript'}))
       const app=await import(src)
       URL.revokeObjectURL(src)
-      const asset=async id=>open(await download('pieces/'+payload.files[id]+'.bin?v=2'),id)
+      const asset=async id=>open(await download('pieces/'+payload.files[id]+'.bin?v=3'),id)
       form.reset()
       document.body.innerHTML=payload.markup
       document.title=payload.title
