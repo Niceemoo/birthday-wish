@@ -30,7 +30,7 @@
     message.textContent='Opening…'
     let error='Couldn’t load the gift. Please try again.'
     try{
-      const box=await download('letter.bin')
+      const box=await download('letter.bin?v=2')
       const input=bytes(JSON.stringify([secret,name.value.trim(),pwd.value]))
       pwd.value=''
       const base=await crypto.subtle.importKey('raw',input,'PBKDF2',false,['deriveKey'])
@@ -44,20 +44,11 @@
       const src=URL.createObjectURL(new Blob([payload.code],{type:'text/javascript'}))
       const app=await import(src)
       URL.revokeObjectURL(src)
-      const asset=async id=>open(await download('pieces/'+payload.files[id]+'.bin'),id)
-      const urls=new Map()
-      async function media(id){
-        if(!urls.has(id)){
-          const type=id.endsWith('.mp4')?'video/mp4':id.endsWith('.gif')?'image/gif':'image/jpeg'
-          const data=await asset(id)
-          urls.set(id,URL.createObjectURL(new Blob([data],{type})))
-        }
-        return urls.get(id)
-      }
+      const asset=async id=>open(await download('pieces/'+payload.files[id]+'.bin?v=2'),id)
       form.reset()
       document.body.innerHTML=payload.markup
       document.title=payload.title
-      app.default({media,asset,info:payload.info})
+      app.default({asset,info:payload.info})
       $('#relock').onclick=()=>location.reload()
     }catch{
       if(!form.isConnected){location.reload();return}
